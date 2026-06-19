@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaMart - Premium online shopping experience with the best products, fast delivery and secure checkout.">
+  <title>NovaMart - Premium E-Commerce Store</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand" onclick="navigateTo('home')">
+      <div class="brand-icon">🛍️</div>
+      <span>NovaMart</span>
+    </div>
+    
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button>
+      <button class="nav-link" data-page="shop" onclick="navigateTo('shop')">Shop</button>
+      <button class="nav-link" data-page="orders" onclick="navigateTo('orders')" id="ordersNavLink" style="display:none;">My Orders</button>
+      <button class="nav-link" data-page="admin" onclick="navigateTo('admin')" id="adminNavLink" style="display:none;">Dashboard</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-action-btn" onclick="toggleCart()" title="Shopping Cart" id="cartNavBtn">
+        🛒
+        <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+      </button>
+      
+      <!-- Logged out state -->
+      <div id="authButtons">
+        <button class="btn btn-primary btn-sm" onclick="showAuthModal('login')">Sign In</button>
+      </div>
+      
+      <!-- Logged in state -->
+      <div id="userMenuWrapper" style="display:none; position:relative;">
+        <button class="user-menu-btn" onclick="toggleUserMenu()">
+          <div class="user-avatar" id="userAvatarInitial">A</div>
+          <span id="userDisplayName">User</span>
+          ▾
+        </button>
+        <div class="dropdown-menu" id="userDropdown">
+          <button class="dropdown-item" onclick="navigateTo('orders'); closeUserMenu();">📦 My Orders</button>
+          <button class="dropdown-item" onclick="showProfileModal(); closeUserMenu();">👤 Profile</button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item danger" onclick="logout()">🚪 Logout</button>
+        </div>
+      </div>
+
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HOME PAGE ============ -->
+  <div class="page-view active" id="homePage">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">✨ New Arrivals Every Week</div>
+        <h1>Shop the <span class="gradient-text">Future</span> of <br>Online Shopping</h1>
+        <p>Discover thousands of premium products at unbeatable prices. Fast delivery, secure payments, and a shopping experience you'll love.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('shop')">🛍️ Explore Products</button>
+          <button class="btn btn-secondary btn-lg" onclick="navigateTo('shop')">View Deals →</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Products</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-number">99%</div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section" id="featuredSection">
+      <div class="section-header">
+        <h2>🔥 Featured Products</h2>
+        <p>Handpicked products that our customers love the most</p>
+      </div>
+      <div class="products-grid" id="featuredGrid">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2>📂 Shop by Category</h2>
+        <p>Browse our curated collection of products</p>
+      </div>
+      <div class="categories-grid" id="homeCategoriesGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">
+            <h3>🛍️ NovaMart</h3>
+            <p>Your premium destination for online shopping. Quality products, fast delivery, and exceptional customer service.</p>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Returns</a>
+          <a href="#">Shipping</a>
+        </div>
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NovaMart. All rights reserved.</span>
+        <span>Made with ❤️ in India</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ SHOP PAGE ============ -->
+  <div class="page-view" id="shopPage">
+    <div class="main-content">
+      <section class="section">
+        <div class="section-header">
+          <h2>🛍️ All Products</h2>
+          <p>Discover our complete collection</p>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-grid" id="shopCategoriesGrid"></div>
+
+        <!-- Toolbar -->
+        <div class="products-toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search products..." oninput="debounceSearch()">
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="products-count" id="productsCount"></span>
+            <select class="sort-select" id="sortSelect" onchange="loadProducts()">
+              <option value="newest">Newest First</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+          <div class="loading-spinner"><div class="spinner"></div></div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ MY ORDERS PAGE ============ -->
+  <div class="page-view" id="ordersPage">
+    <div class="main-content">
+      <section class="section">
+        <div class="section-header">
+          <h2>📦 My Orders</h2>
+          <p>Track and manage your orders</p>
+        </div>
+        <div class="orders-list" id="ordersList">
+          <div class="loading-spinner"><div class="spinner"></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN DASHBOARD ============ -->
+  <div class="page-view" id="adminPage">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-link active" data-tab="dashboard" onclick="switchAdminTab('dashboard')">
+          <span class="link-icon">📊</span> Dashboard
+        </div>
+        <div class="admin-sidebar-link" data-tab="admin-products" onclick="switchAdminTab('admin-products')">
+          <span class="link-icon">📦</span> Products
+        </div>
+        <div class="admin-sidebar-link" data-tab="admin-orders" onclick="switchAdminTab('admin-orders')">
+          <span class="link-icon">🧾</span> Orders
+        </div>
+        <div class="admin-sidebar-link" data-tab="admin-users" onclick="switchAdminTab('admin-users')">
+          <span class="link-icon">👥</span> Users
+        </div>
+      </aside>
+      
+      <main class="admin-content">
+        <!-- Dashboard Tab -->
+        <div class="admin-tab active" id="dashboardTab">
+          <h2 style="font-family:var(--font-display);margin-bottom:1.5rem;">📊 Dashboard Overview</h2>
+          <div class="stats-grid" id="statsGrid">
+            <div class="loading-spinner"><div class="spinner"></div></div>
+          </div>
+          <div class="admin-table-wrapper mt-2">
+            <div class="admin-table-header">
+              <h3>Recent Orders</h3>
+            </div>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <tr><td colspan="5" class="text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Products Tab -->
+        <div class="admin-tab" id="adminProductsTab" style="display:none;">
+          <div class="flex items-center" style="justify-content:space-between;margin-bottom:1.5rem;">
+            <h2 style="font-family:var(--font-display);">📦 Manage Products</h2>
+            <button class="btn btn-primary" onclick="showAddProductModal()">+ Add Product</button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Rating</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsBody">
+                <tr><td colspan="6" class="text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div class="admin-tab" id="adminOrdersTab" style="display:none;">
+          <h2 style="font-family:var(--font-display);margin-bottom:1.5rem;">🧾 Manage Orders</h2>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody">
+                <tr><td colspan="7" class="text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div class="admin-tab" id="adminUsersTab" style="display:none;">
+          <h2 style="font-family:var(--font-display);margin-bottom:1.5rem;">👥 Manage Users</h2>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersBody">
+                <tr><td colspan="5" class="text-center">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ CART SIDEBAR ============ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 Your Cart <span class="cart-count" id="cartCount">0</span></h2>
+      <button class="modal-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="empty-cart-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Add some products to get started!</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>GST (18%)</span>
+        <span id="cartTax">₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Shipping</span>
+        <span id="cartShipping">₹0</span>
+      </div>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-success btn-block btn-lg" onclick="startCheckout()">🔒 Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- ============ AUTH MODAL ============ -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Sign In</h2>
+        <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In →</button>
+          <div class="auth-footer">
+            Don't have an account? <a onclick="switchAuthForm('register')">Sign Up</a>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="registerName" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="registerEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="registerPassword" placeholder="Min 6 characters" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Create Account →</button>
+          <div class="auth-footer">
+            Already have an account? <a onclick="switchAuthForm('login')">Sign In</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PRODUCT DETAIL MODAL ============ -->
+  <div class="modal-overlay" id="productDetailModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2>Product Details</h2>
+        <button class="modal-close" onclick="closeModal('productDetailModal')">✕</button>
+      </div>
+      <div class="modal-body" id="productDetailContent">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CHECKOUT MODAL ============ -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2>🔒 Checkout</h2>
+        <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+      <div class="modal-body" id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <!-- ============ ADD/EDIT PRODUCT MODAL (Admin) ============ -->
+  <div class="modal-overlay" id="productFormModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="productFormTitle">Add Product</h2>
+        <button class="modal-close" onclick="closeModal('productFormModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm" onsubmit="handleProductSubmit(event)">
+          <input type="hidden" id="productFormId">
+          <div class="form-group">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-input" id="productFormName" required placeholder="Enter product name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-input" id="productFormDesc" required placeholder="Enter product description" rows="3" style="resize:vertical;"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Price (₹)</label>
+              <input type="number" class="form-input" id="productFormPrice" required min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Original Price (₹)</label>
+              <input type="number" class="form-input" id="productFormOrigPrice" min="0" step="0.01" placeholder="Optional">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-select" id="productFormCategory" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Books">Books</option>
+                <option value="Home & Kitchen">Home & Kitchen</option>
+                <option value="Sports">Sports</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Toys">Toys</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stock</label>
+              <input type="number" class="form-input" id="productFormStock" required min="0" placeholder="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Brand</label>
+              <input type="text" class="form-input" id="productFormBrand" placeholder="Brand name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Image URL</label>
+              <input type="url" class="form-input" id="productFormImage" placeholder="https://...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="checkbox" id="productFormFeatured"> 
+              <span class="form-label" style="margin:0;">Featured Product</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="productFormSubmitBtn">Add Product</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PROFILE MODAL ============ -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>👤 My Profile</h2>
+        <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="profileForm" onsubmit="handleProfileUpdate(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="profileName" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="profileEmail" disabled>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="text" class="form-input" id="profilePhone" placeholder="Enter phone number">
+          </div>
+          <h3 style="font-size:1rem;font-weight:600;margin:1rem 0 0.75rem;color:var(--text-secondary);">Shipping Address</h3>
+          <div class="form-group">
+            <label class="form-label">Street</label>
+            <input type="text" class="form-input" id="profileStreet" placeholder="Street address">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" class="form-input" id="profileCity" placeholder="City">
+            </div>
+            <div class="form-group">
+              <label class="form-label">State</label>
+              <input type="text" class="form-input" id="profileState" placeholder="State">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">ZIP Code</label>
+              <input type="text" class="form-input" id="profileZip" placeholder="ZIP Code">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Country</label>
+              <input type="text" class="form-input" id="profileCountry" value="India">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
